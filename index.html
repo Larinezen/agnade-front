@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Agnade - Dashboard</title>
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- SIDEBAR DE NAVEGAÇÃO -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <!-- Ícone Veterinário/Cuidado (Cruz + Pata Simplificada) -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M5 12h14"/>
+                    <circle cx="12" cy="12" r="10" stroke-dasharray="4 4" />
+                </svg>
+                <h1>Ag<span>nade</span></h1>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <ul>
+                    <li class="sidebar-menu-item active">
+                        <a href="index.html">
+                            <!-- Ícone Dashboard -->
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="7" height="9" rx="1"/>
+                                <rect x="14" y="3" width="7" height="5" rx="1"/>
+                                <rect x="14" y="12" width="7" height="9" rx="1"/>
+                                <rect x="3" y="16" width="7" height="5" rx="1"/>
+                            </svg>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="sidebar-menu-item">
+                        <a href="pages/clientes.html">
+                            <!-- Ícone Clientes -->
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                            Clientes
+                        </a>
+                    </li>
+                    <li class="sidebar-menu-item">
+                        <a href="pages/pets.html">
+                            <!-- Ícone Pets -->
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path d="M12 14c2.76 0 5-2.24 5-5S14.76 4 12 4 7 6.24 7 9s2.24 5 5 5z"/>
+                                <path d="M12 18c-4.42 0-8 2.69-8 6h16c0-3.31-3.58-6-8-6z"/>
+                                <circle cx="4" cy="5" r="1.5"/>
+                                <circle cx="20" cy="5" r="1.5"/>
+                            </svg>
+                            Pets
+                        </a>
+                    </li>
+                    <li class="sidebar-menu-item">
+                        <a href="pages/agendamentos.html">
+                            <!-- Ícone Calendário -->
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                            Agendamentos
+                        </a>
+                    </li>
+                    <li class="sidebar-menu-item">
+                        <a href="pages/profissionais.html">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M18 8a3 3 0 0 1 3 3v3"/>
+                            </svg>
+                            Profissionais
+                        </a>
+                    </li>
+                    <li class="sidebar-menu-item">
+                        <a href="pages/usuarios.html">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4z"/>
+                                <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>
+                                <path d="M3 7h18"/>
+                            </svg>
+                            Usuários
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <p>Agnade v1.0.0</p>
+                <p>© 2026 Clínica Veterinária</p>
+            </div>
+        </aside>
+
+        <!-- CONTAINER PRINCIPAL -->
+        <div class="main-wrapper">
+            
+            <!-- HEADER DA PÁGINA -->
+            <header class="main-header">
+                <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+                    <button class="mobile-menu-toggle" aria-label="Abrir Menu">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+                    <div class="page-title">
+                        <h2>Dashboard Geral</h2>
+                    </div>
+                </div>
+                
+                <div class="user-profile">
+                    <div class="user-info">
+                        <span class="user-name">Dr. André Rezende</span>
+                        <span class="user-role">Clínico Geral</span>
+                    </div>
+                    <div class="user-avatar">AR</div>
+                </div>
+            </header>
+
+            <!-- CONTEÚDO PRINCIPAL -->
+            <main class="main-content">
+                
+                <!-- GRID DE INDICADORES (KPIs) -->
+                <section class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon-wrapper info">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </div>
+                        <div class="kpi-details">
+                            <span class="kpi-label">Atendimentos Hoje</span>
+                            <span class="kpi-value" id="kpi-atendimentos">--</span>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon-wrapper primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <div class="kpi-details">
+                            <span class="kpi-label">Total de Clientes</span>
+                            <span class="kpi-value" id="kpi-clientes">--</span>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon-wrapper success">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path d="M12 14c2.76 0 5-2.24 5-5S14.76 4 12 4 7 6.24 7 9s2.24 5 5 5z"/>
+                                <path d="M12 18c-4.42 0-8 2.69-8 6h16c0-3.31-3.58-6-8-6z"/>
+                            </svg>
+                        </div>
+                        <div class="kpi-details">
+                            <span class="kpi-label">Pacientes (Pets)</span>
+                            <span class="kpi-value" id="kpi-pets">--</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CONTEÚDO EM COLUNAS PARA LISTAGENS DE RESUMO -->
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--spacing-xl); margin-top: var(--spacing-xl);">
+                    
+                    <!-- COLUNA 1: PRÓXIMOS ATENDIMENTOS -->
+                    <div class="list-wrapper" style="padding: var(--spacing-lg);">
+                        <div class="list-header-action">
+                            <h3>Agenda de Hoje</h3>
+                            <a href="pages/agendamentos.html" class="btn btn-outline" style="padding: var(--spacing-sm) var(--spacing-md); font-size: 0.8rem;">
+                                Ver Completa
+                            </a>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="custom-table" id="table-dashboard-agenda">
+                                <thead>
+                                    <tr>
+                                        <th>Horário</th>
+                                        <th>Paciente (Pet)</th>
+                                        <th>Dono</th>
+                                        <th>Procedimento</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populado dinamicamente por javascript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- COLUNA 2: RECENTES E AÇÕES RÁPIDAS -->
+                    <div style="display: flex; flex-direction: column; gap: var(--spacing-xl);">
+                        
+                        <!-- CARD DE AÇÕES RÁPIDAS -->
+                        <div class="list-wrapper" style="padding: var(--spacing-lg);">
+                            <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-border); padding-bottom: var(--spacing-xs);">
+                                Ações Rápidas
+                            </h3>
+                            <div style="display: flex; flex-direction: column; gap: var(--spacing-sm);">
+                                <a href="pages/clientes.html" class="btn btn-primary" style="justify-content: flex-start;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <line x1="19" y1="8" x2="19" y2="14"/>
+                                        <line x1="22" y1="11" x2="16" y2="11"/>
+                                    </svg>
+                                    Novo Cliente
+                                </a>
+                                <a href="pages/pets.html" class="btn btn-secondary" style="justify-content: flex-start; background-color: var(--color-primary-light); color: var(--color-primary); border-color: var(--color-primary-subtle);">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
+                                        <path d="M12 5v14M5 12h14"/>
+                                    </svg>
+                                    Novo Paciente (Pet)
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- ÚLTIMOS CLIENTES CADASTRADOS -->
+                        <div class="list-wrapper" style="padding: var(--spacing-lg);">
+                            <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-border); padding-bottom: var(--spacing-xs);">
+                                Clientes Recentes
+                            </h3>
+                            <ul id="lista-clientes-recentes" style="list-style: none; display: flex; flex-direction: column; gap: var(--spacing-md);">
+                                <!-- Populado dinamicamente por javascript -->
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- JS Files -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Lógica específica para alimentar o Dashboard
+        document.addEventListener("DOMContentLoaded", () => {
+            // Aguarda a sincronização do sessionStorage no app.js
+            setTimeout(carregarDadosDashboard, 50);
+        });
+
+        async function carregarDadosDashboard() {
+            try {
+                // Busca Clientes, Pets e Agendamentos em tempo real da API C#
+                const [proprietarios, pacientes, agendamentos] = await Promise.all([
+                    buscarProprietarios().catch(() => []),
+                    buscarPacientes().catch(() => []),
+                    buscarAgendamentos().catch(() => [])
+                ]);
+
+                // 1. Atualizar contadores KPI
+                document.getElementById("kpi-clientes").innerText = proprietarios ? proprietarios.length : 0;
+                document.getElementById("kpi-pets").innerText = pacientes ? pacientes.length : 0;
+                document.getElementById("kpi-atendimentos").innerText = agendamentos ? agendamentos.length : 0;
+
+                // 2. Renderizar Tabela de Agenda de Hoje
+                const tbody = document.querySelector("#table-dashboard-agenda tbody");
+                tbody.innerHTML = "";
+
+                if (!agendamentos || agendamentos.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="5" class="empty-state">Nenhum atendimento agendado.</td></tr>`;
+                } else {
+                    // Pega até 5 agendamentos
+                    const proximos = agendamentos.slice(0, 5);
+                    proximos.forEach(agend => {
+                        const petNome = agend.paciente ? agend.paciente.nomePet : "Paciente não encontrado";
+                        const clienteNome = agend.paciente && agend.paciente.proprietario ? agend.paciente.proprietario.nome : "Sem proprietário";
+                        
+                        let horaFormatada = "";
+                        try {
+                            if (agend.horaAgendamento) {
+                                const horaObj = new Date(agend.horaAgendamento);
+                                const horas = String(horaObj.getHours()).padStart(2, '0');
+                                const minutos = String(horaObj.getMinutes()).padStart(2, '0');
+                                horaFormatada = `${horas}:${minutos}`;
+                            }
+                        } catch (e) {
+                            horaFormatada = agend.horaAgendamento;
+                        }
+
+                        let tipoFormatado = agend.tipoConsulta || "Consulta";
+                        if (agend.tipoConsulta === "rotina") tipoFormatado = "Rotina";
+                        else if (agend.tipoConsulta === "vacina") tipoFormatado = "Vacina";
+                        else if (agend.tipoConsulta === "emergência") tipoFormatado = "Emergência";
+                        else if (agend.tipoConsulta === "retorno") tipoFormatado = "Retorno";
+
+                        const tr = document.createElement("tr");
+                        tr.innerHTML = `
+                            <td class="cell-bold">${horaFormatada}</td>
+                            <td>${petNome}</td>
+                            <td>${clienteNome}</td>
+                            <td style="text-transform: capitalize;">${tipoFormatado}</td>
+                            <td><span class="badge badge-status-${agend.statusInicial || 'agendado'}">${agend.statusInicial || 'agendado'}</span></td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                }
+
+                // 3. Renderizar Clientes Recentes (limite 3)
+                const listaClientes = document.getElementById("lista-clientes-recentes");
+                listaClientes.innerHTML = "";
+
+                const ultimosClientes = [...(proprietarios || [])].reverse().slice(0, 3);
+
+                if (ultimosClientes.length === 0) {
+                    listaClientes.innerHTML = `<li class="empty-state" style="padding: var(--spacing-sm) 0;">Nenhum cliente cadastrado.</li>`;
+                } else {
+                    ultimosClientes.forEach(cli => {
+                        const li = document.createElement("li");
+                        li.style.display = "flex";
+                        li.style.justifyContent = "space-between";
+                        li.style.alignItems = "center";
+                        li.innerHTML = `
+                            <div>
+                                <p style="font-size: 0.875rem; font-weight: 600; color: var(--color-text-main);">${cli.nome}</p>
+                                <p style="font-size: 0.75rem; color: var(--color-text-muted);">${cli.tel || 'Não informado'}</p>
+                            </div>
+                            <a href="pages/clientes.html" class="btn-table" title="Ver detalhes">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </a>
+                        `;
+                        listaClientes.appendChild(li);
+                    });
+                }
+            } catch (error) {
+                console.error("Erro ao carregar dados do dashboard:", error);
+                document.getElementById("kpi-clientes").innerText = "0";
+                document.getElementById("kpi-pets").innerText = "0";
+            }
+        }
+    </script>
+</body>
+</html>

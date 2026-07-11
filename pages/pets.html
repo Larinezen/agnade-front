@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Agnade - Pets (Pacientes)</title>
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/componentes.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- SIDEBAR DE NAVEGAÇÃO -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M5 12h14"/>
+                    <circle cx="12" cy="12" r="10" stroke-dasharray="4 4" />
+                </svg>
+                <h1>Ag<span>nade</span></h1>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <ul>
+                    <li class="sidebar-menu-item">
+                        <a href="../index.html">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="7" height="9" rx="1"/>
+                                <rect x="14" y="3" width="7" height="5" rx="1"/>
+                                <rect x="14" y="12" width="7" height="9" rx="1"/>
+                                <rect x="3" y="16" width="7" height="5" rx="1"/>
+                            </svg>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="sidebar-menu-item">
+                        <a href="clientes.html">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                            Clientes
+                        </a>
+                    </li>
+                    <li class="sidebar-menu-item active">
+                        <a href="pets.html">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path d="M12 14c2.76 0 5-2.24 5-5S14.76 4 12 4 7 6.24 7 9s2.24 5 5 5z"/>
+                                <path d="M12 18c-4.42 0-8 2.69-8 6h16c0-3.31-3.58-6-8-6z"/>
+                                <circle cx="4" cy="5" r="1.5"/>
+                                <circle cx="20" cy="5" r="1.5"/>
+                            </svg>
+                            Pets
+                        </a>
+                    </li>
+                    <li class="sidebar-menu-item">
+                        <a href="agendamentos.html">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                            Agendamentos
+                        </a>
+                    </li>
+                    <li class="sidebar-menu-item">
+                        <a href="profissionais.html">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M18 8a3 3 0 0 1 3 3v3"/>
+                            </svg>
+                            Profissionais
+                        </a>
+                    </li>
+                    <li class="sidebar-menu-item">
+                        <a href="usuarios.html">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4z"/>
+                                <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>
+                                <path d="M3 7h18"/>
+                            </svg>
+                            Usuários
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <p>Agnade v1.0.0</p>
+                <p>© 2026 Clínica Veterinária</p>
+            </div>
+        </aside>
+
+        <!-- CONTAINER PRINCIPAL -->
+        <div class="main-wrapper">
+            
+            <!-- HEADER DA PÁGINA -->
+            <header class="main-header">
+                <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+                    <button class="mobile-menu-toggle" aria-label="Abrir Menu">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+                    <div class="page-title">
+                        <h2>Gestão de Pacientes (Pets)</h2>
+                    </div>
+                </div>
+                
+                <div class="user-profile">
+                    <div class="user-info">
+                        <span class="user-name">Dr. André Rezende</span>
+                        <span class="user-role">Clínico Geral</span>
+                    </div>
+                    <div class="user-avatar">AR</div>
+                </div>
+            </header>
+
+            <!-- CONTEÚDO PRINCIPAL -->
+            <main class="main-content">
+                
+                <!-- NAVEGAÇÃO DE ABAS -->
+                <div class="tab-navigation">
+                    <button class="tab-btn active" onclick="switchTab('tab-listar')">Listagem de Pets</button>
+                    <button class="tab-btn" onclick="switchTab('tab-cadastrar')">Novo Cadastro</button>
+                </div>
+
+                <!-- ALERTA GLOBAL -->
+                <div id="global-alert" style="display: none;"></div>
+
+                <!-- ABA 1: LISTAGEM DE PETS -->
+                <div id="tab-listar" class="tab-content active">
+                    <div class="list-wrapper">
+                        <div class="table-responsive">
+                            <table class="custom-table" id="table-pets">
+                                <thead>
+                                    <tr>
+                                        <th>Nome do Pet</th>
+                                        <th>Espécie</th>
+                                        <th>Raça</th>
+                                        <th>Idade / Peso</th>
+                                        <th>Dono (Proprietário)</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populado via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABA 2: CADASTRO DE PET -->
+                <div id="tab-cadastrar" class="tab-content">
+                    <div class="card-form-wrapper">
+                        <div class="card-title">
+                            <!-- Ícone de Pata Cadastral -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 14c2.76 0 5-2.24 5-5S14.76 4 12 4 7 6.24 7 9s2.24 5 5 5z"/>
+                                <path d="M12 18c-4.42 0-8 2.69-8 6h16c0-3.31-3.58-6-8-6z"/>
+                            </svg>
+                            Ficha Clínica e Cadastral do Paciente
+                        </div>
+                        
+                        <form id="form-pet" novalidate>
+                            <div class="form-grid">
+                                
+                                <!-- DADOS DO PACIENTE -->
+                                <div class="form-group col-4">
+                                    <label for="nome-pet">Nome do Pet *</label>
+                                    <input type="text" id="nome-pet" name="nome-pet" class="form-control" placeholder="Ex: Thor" required>
+                                    <span class="error-message">Informe o nome do pet.</span>
+                                </div>
+
+                                <div class="form-group col-4">
+                                    <label for="especie">Espécie *</label>
+                                    <select id="especie" name="especie" class="form-control" required>
+                                        <option value="">Selecione...</option>
+                                        <option value="dog">Cachorro / Cão</option>
+                                        <option value="cat">Gato</option>
+                                        <option value="bird">Ave</option>
+                                        <option value="other">Outros / Exóticos</option>
+                                    </select>
+                                    <span class="error-message">Selecione a espécie.</span>
+                                </div>
+
+                                <div class="form-group col-4">
+                                    <label for="raca">Raça *</label>
+                                    <input type="text" id="raca" name="raca" class="form-control" placeholder="Ex: Golden Retriever ou Vira-lata" required>
+                                    <span class="error-message">Informe a raça.</span>
+                                </div>
+
+                                <div class="form-group col-3">
+                                    <label for="idade">Idade Estimada (Anos) *</label>
+                                    <input type="number" id="idade" name="idade" class="form-control" min="0" placeholder="Ex: 3" required>
+                                    <span class="error-message">Informe a idade em anos (número inteiro).</span>
+                                </div>
+
+                                <div class="form-group col-3">
+                                    <label for="peso">Peso (kg) *</label>
+                                    <input type="number" id="peso" name="peso" class="form-control" min="0" step="0.01" placeholder="Ex: 12.5" required>
+                                    <span class="error-message">Informe o peso (ex: 12.5).</span>
+                                </div>
+
+                                <div class="form-group col-2">
+                                    <label for="sexo">Sexo *</label>
+                                    <select id="sexo" name="sexo" class="form-control" required>
+                                        <option value="">...</option>
+                                        <option value="M">Macho</option>
+                                        <option value="F">Fêmea</option>
+                                    </select>
+                                    <span class="error-message">Selecione o sexo.</span>
+                                </div>
+
+                                <!-- VÍNCULO COM O DONO -->
+                                <div class="form-group col-4">
+                                    <label for="proprietario-cpf">Proprietário (Dono) *</label>
+                                    <select id="proprietario-cpf" name="proprietario-cpf" class="form-control" required>
+                                        <option value="">Carregando proprietários...</option>
+                                    </select>
+                                    <span class="error-message">Selecione o proprietário do pet.</span>
+                                </div>
+
+                                <!-- AÇÕES -->
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-secondary" onclick="limparFormularioPet()">Limpar</button>
+                                    <button type="submit" class="btn btn-primary">Salvar Paciente</button>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- JS Files -->
+    <script src="../js/api.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/pets.js"></script>
+</body>
+</html>

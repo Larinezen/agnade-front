@@ -1,0 +1,294 @@
+/* css/estilos.css */
+
+/* 1. IMPORTAÇÃO DE TIPOGRAFIA */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* 2. VARIÁVEIS DO DESIGN SYSTEM */
+:root {
+    /* Cores de Marca (Cuidado e Saúde - Tons de Teal) */
+    --color-primary: #0f766e;        /* Teal 700 - Cor destaque */
+    --color-primary-hover: #0d5e58;  /* Teal 800 */
+    --color-primary-light: #f0fdfa;  /* Teal 50 */
+    --color-primary-subtle: #ccfbf1; /* Teal 100 */
+
+    /* Cores Neutras (Escala Slate) */
+    --color-bg-app: #f8fafc;         /* Slate 50 - Fundo geral */
+    --color-bg-card: #ffffff;        /* Branco - Fundo dos cards e forms */
+    --color-text-main: #0f172a;      /* Slate 900 - Textos principais */
+    --color-text-muted: #475569;     /* Slate 600 - Legendas, textos secundários */
+    --color-text-light: #94a3b8;     /* Slate 400 - Placeholders */
+    --color-border: #e2e8f0;         /* Slate 200 - Bordas sutis */
+
+    /* Cores de Status */
+    --color-success: #15803d;        /* Verde 700 */
+    --color-success-bg: #f0fdf4;     /* Verde 50 */
+    --color-error: #b91c1c;          /* Vermelho 700 */
+    --color-error-bg: #fef2f2;       /* Vermelho 50 */
+    --color-warning: #b45309;        /* Amarelo 700 */
+    --color-warning-bg: #fffbeb;     /* Amarelo 50 */
+    --color-info: #0369a1;           /* Azul 700 */
+    --color-info-bg: #f0f9ff;        /* Azul 50 */
+
+    /* Espaçamentos */
+    --spacing-xs: 0.25rem;  /* 4px */
+    --spacing-sm: 0.5rem;   /* 8px */
+    --spacing-md: 1rem;     /* 16px */
+    --spacing-lg: 1.5rem;   /* 24px */
+    --spacing-xl: 2rem;     /* 32px */
+
+    /* Efeitos e Bordas */
+    --border-radius-sm: 6px;
+    --border-radius-md: 10px;
+    --border-radius-lg: 16px;
+    
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+
+    /* Layout */
+    --sidebar-width: 260px;
+    --header-height: 70px;
+    --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+}
+
+/* 3. RESET DE ESTILOS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-family);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-color: var(--color-bg-app);
+    color: var(--color-text-main);
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+}
+
+/* 4. LAYOUT PRINCIPAL (GRID/FLEX) */
+.app-container {
+    display: flex;
+    width: 100vw;
+    min-height: 100vh;
+}
+
+/* 5. SIDEBAR (NAVEGAÇÃO LATERAL) */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--color-bg-card);
+    border-right: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    z-index: 100;
+    transition: transform var(--transition-normal);
+}
+
+.sidebar-brand {
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    padding: 0 var(--spacing-lg);
+    border-bottom: 1px solid var(--color-border);
+    gap: var(--spacing-sm);
+}
+
+.sidebar-brand svg {
+    color: var(--color-primary);
+}
+
+.sidebar-brand h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+    letter-spacing: -0.025em;
+}
+
+.sidebar-brand span {
+    color: var(--color-primary);
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: var(--spacing-lg) var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    flex-grow: 1;
+}
+
+.sidebar-menu-item a {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: 0.75rem var(--spacing-md);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border-radius: var(--border-radius-sm);
+    transition: all var(--transition-fast);
+}
+
+.sidebar-menu-item a:hover {
+    background-color: var(--color-bg-app);
+    color: var(--color-primary);
+}
+
+.sidebar-menu-item.active a {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.sidebar-menu-item svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+}
+
+.sidebar-footer {
+    padding: var(--spacing-md);
+    border-top: 1px solid var(--color-border);
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+    text-align: center;
+}
+
+/* 6. CONTEÚDO PRINCIPAL (ÁREA DE TRABALHO) */
+.main-wrapper {
+    margin-left: var(--sidebar-width);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: calc(100% - var(--sidebar-width));
+}
+
+.main-header {
+    height: var(--header-height);
+    background-color: var(--color-bg-card);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--spacing-xl);
+    position: sticky;
+    top: 0;
+    z-index: 90;
+}
+
+.page-title h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--color-primary-subtle);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    border: 2px solid var(--color-border);
+}
+
+.user-info {
+    display: none;
+}
+
+.main-content {
+    padding: var(--spacing-xl);
+    flex-grow: 1;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Botão de Toggle Mobile */
+.mobile-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    padding: var(--spacing-sm);
+    border-radius: var(--border-radius-sm);
+}
+
+.mobile-menu-toggle:hover {
+    background-color: var(--color-bg-app);
+}
+
+.mobile-menu-toggle svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+}
+
+/* 7. RESPONSIVIDADE DO LAYOUT BASE */
+@media (max-width: 992px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    
+    .sidebar.open {
+        transform: translateX(0);
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .main-wrapper {
+        margin-left: 0;
+        width: 100%;
+    }
+    
+    .mobile-menu-toggle {
+        display: block;
+    }
+    
+    .main-header {
+        padding: 0 var(--spacing-md);
+    }
+}
+
+@media (min-width: 640px) {
+    .user-info {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .user-name {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--color-text-main);
+    }
+    
+    .user-role {
+        font-size: 0.75rem;
+        color: var(--color-text-muted);
+    }
+}
