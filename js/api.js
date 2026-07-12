@@ -29,6 +29,7 @@ async function requestApi(path, options = {}) {
     };
     
     try {
+        const startTime = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
         const response = await fetch(url, options);
         
         if (response.status === 204) {
@@ -47,11 +48,25 @@ async function requestApi(path, options = {}) {
         }
         
         try {
-            return await response.json();
+            const data = await response.json();
+            const endTime = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+            const duration = (endTime - startTime).toFixed(1);
+            console.log(`[API] ${options.method || 'GET'} ${url} -> ${response.status} (${duration} ms)`);
+            return data;
         } catch (e) {
+            const endTime = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+            const duration = (endTime - startTime).toFixed(1);
+            console.log(`[API] ${options.method || 'GET'} ${url} -> ${response.status} (${duration} ms) - no-json`);
             return null;
         }
     } catch (error) {
+        try {
+            const endTime = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+            const duration = (endTime - startTime).toFixed(1);
+            console.log(`[API] ${options.method || 'GET'} ${url} -> ERROR (${duration} ms)`, error);
+        } catch (e) {
+            // ignore
+        }
         if (error.name === 'TypeError') {
             console.error('Falha de rede ao se conectar à API:', error);
             throw new Error('Não foi possível conectar ao servidor. Certifique-se de que a API está rodando em https://localhost:7016');

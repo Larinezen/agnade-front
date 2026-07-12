@@ -136,8 +136,11 @@ async function executarBuscaCep() {
         // Preenche com o mapeamento correto do Swagger (cidade/estado)
         document.getElementById("logradouro").value = dados.logradouro || "";
         document.getElementById("bairro").value = dados.bairro || "";
-        document.getElementById("cidade").value = dados.localidade || "";
-        document.getElementById("estado").value = dados.uf || "";
+        // ViaCEP usa 'localidade' para cidade; backend pode usar 'cidade' — aceitar ambos
+        document.getElementById("cidade").value = dados.localidade || dados.cidade || "";
+        // Normaliza campo UF: aceita 'uf', 'estado', 'UF' ou 'sigla', força uppercase e limita a 2 caracteres
+        const ufRaw = (dados.uf || dados.estado || dados.UF || dados.sigla || "").toString();
+        document.getElementById("estado").value = ufRaw.trim().toUpperCase().slice(0, 2);
         
         document.getElementById("numero").focus();
 
